@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Weather Whisperer — Dashboard</title>
+    <meta name="description" content="Quantum reservoir computing dashboard for temperature prediction using a 4-qubit entangled circuit.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ═══ Animated Background Particles ═══ -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- ═══ Hero Section ═══ -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">⚛️ QUANTUM RESERVOIR COMPUTING</div>
+            <h1 class="hero-title">
+                <span class="gradient-text">Quantum Weather</span>
+                <br>Whisperer
+            </h1>
+            <p class="hero-subtitle">
+                Predicting tomorrow's temperature using a 4-qubit entangled quantum reservoir.
+                <br>Where quantum mechanics meets meteorology.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-card" id="stat-qubits">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">Qubits</div>
+                </div>
+                <div class="stat-card" id="stat-accuracy">
+                    <div class="stat-value" id="accuracy-val">—</div>
+                    <div class="stat-label">Test Loss</div>
+                </div>
+                <div class="stat-card" id="stat-params">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Trainable Params</div>
+                </div>
+                <div class="stat-card" id="stat-samples">
+                    <div class="stat-value" id="samples-val">—</div>
+                    <div class="stat-label">Data Points</div>
+                </div>
+            </div>
+            <a href="#circuit" class="hero-cta">Explore the Circuit ↓</a>
+        </div>
+    </header>
+
+    <!-- ═══ Quantum Circuit Visualization ═══ -->
+    <section class="section" id="circuit">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">ARCHITECTURE</span>
+                <h2>The Quantum Reservoir</h2>
+                <p>A fixed 4-qubit entangled circuit maps 3 weather variables into a quantum feature space</p>
+            </div>
+            
+            <div class="circuit-container">
+                <canvas id="circuit-canvas" width="900" height="380"></canvas>
+            </div>
+            
+            <div class="circuit-legend">
+                <div class="legend-item">
+                    <span class="legend-dot" style="background: var(--cyan)"></span>
+                    <span>RY — Angle Encoding</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot" style="background: var(--purple)"></span>
+                    <span>CNOT — Entanglement</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot" style="background: var(--orange)"></span>
+                    <span>RZ/RX — Fixed Rotations</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot" style="background: var(--green)"></span>
+                    <span>⟨Z⟩ — Measurement</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Data Pipeline ═══ -->
+    <section class="section section-alt" id="pipeline">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">DATA FLOW</span>
+                <h2>How It Works</h2>
+                <p>From raw weather data to quantum-enhanced predictions</p>
+            </div>
+            
+            <div class="pipeline-grid">
+                <div class="pipeline-step">
+                    <div class="step-icon">🌡️</div>
+                    <div class="step-number">01</div>
+                    <h3>Input Data</h3>
+                    <p>Past 3 hours of temperature, humidity, and pressure readings</p>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">
+                    <div class="step-icon">📐</div>
+                    <div class="step-number">02</div>
+                    <h3>Normalize</h3>
+                    <p>Map values to [0, π] for quantum angle encoding</p>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step highlight-step">
+                    <div class="step-icon">⚛️</div>
+                    <div class="step-number">03</div>
+                    <h3>Quantum Reservoir</h3>
+                    <p>4-qubit entangled circuit with fixed random rotations</p>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">
+                    <div class="step-icon">🧠</div>
+                    <div class="step-number">04</div>
+                    <h3>Linear Layer</h3>
+                    <p>Maps 4 qubit measurements to 1 temperature prediction</p>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">
+                    <div class="step-icon">🔮</div>
+                    <div class="step-number">05</div>
+                    <h3>Prediction</h3>
+                    <p>Next hour's predicted temperature in °C</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Training Results ═══ -->
+    <section class="section" id="training">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">TRAINING</span>
+                <h2>Model Performance</h2>
+                <p>Quantum vs Classical — training metrics over epochs</p>
+            </div>
+            
+            <div class="charts-grid">
+                <div class="chart-card" id="chart-card-loss">
+                    <h3>📉 Training Loss</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="loss-chart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card" id="chart-card-test">
+                    <h3>📊 Test Loss</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="test-loss-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Predictions ═══ -->
+    <section class="section section-alt" id="predictions">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">RESULTS</span>
+                <h2>Predictions vs Actual</h2>
+                <p>How well does the quantum model track real temperature patterns?</p>
+            </div>
+            
+            <div class="chart-card chart-card-full" id="chart-card-pred">
+                <div class="chart-tabs">
+                    <button class="chart-tab active" data-target="test" id="tab-test">Test Set</button>
+                    <button class="chart-tab" data-target="train" id="tab-train">Train Set</button>
+                </div>
+                <div class="chart-wrapper chart-wrapper-large">
+                    <canvas id="prediction-chart"></canvas>
+                </div>
+            </div>
+            
+            <div class="charts-grid" style="margin-top: 2rem">
+                <div class="chart-card" id="chart-card-error">
+                    <h3>📏 Error Distribution</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="error-chart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card" id="chart-card-scatter">
+                    <h3>🎯 Actual vs Predicted</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="scatter-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Raw Weather Data ═══ -->
+    <section class="section" id="weather-data">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">DATA</span>
+                <h2>Synthetic Weather Data</h2>
+                <p>30 days of realistic simulated weather patterns</p>
+            </div>
+            
+            <div class="chart-card chart-card-full" id="chart-card-weather">
+                <div class="chart-wrapper chart-wrapper-large">
+                    <canvas id="weather-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">⚛️ Quantum Weather Whisperer</div>
+                <p>Built with PennyLane + PyTorch | 4-Qubit Reservoir Computing</p>
+                <div class="footer-tech">
+                    <span class="tech-badge">PennyLane</span>
+                    <span class="tech-badge">PyTorch</span>
+                    <span class="tech-badge">Chart.js</span>
+                    <span class="tech-badge">Quantum Simulation</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══ Loading Overlay ═══ -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Loading quantum data...</p>
+        <p class="loading-hint">Run <code>python train.py</code> first to generate results</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
